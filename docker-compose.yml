@@ -1,0 +1,13 @@
+services:
+  demo-hack:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: demo_hack
+    ports:
+      - "666:80"
+    volumes:
+      # Monte le code source en live pour le développement
+      # (les modifs locales sont reflétées sans rebuild)
+      - .:/var/www/html
+    restart: unless-stopped
