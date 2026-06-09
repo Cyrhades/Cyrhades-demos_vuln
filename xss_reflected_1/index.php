@@ -85,7 +85,12 @@ $products = [
         ?>
     </div>
     <script>
-        lucide.createIcons();
+        // Initialisation des icônes Lucide
+        if (typeof lucide !== 'undefined') {
+            lucide.createIcons();
+        }
+
+
         function sendUrlToParent() {
             window.parent.postMessage({
                 type: "URL_CHANGE",

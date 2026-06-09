@@ -111,14 +111,12 @@ if ($page === 'login') {
             lucide.createIcons();
         }
 
-        // Notification à l'émulateur (WinBox parent)
+
         function sendUrlToParent() {
-            if (window.parent !== window) {
-                window.parent.postMessage({
-                    type: "URL_CHANGE",
-                    url: window.location.href
-                }, "*");
-            }
+            window.parent.postMessage({
+                type: "URL_CHANGE",
+                url: window.location.href
+            }, "*");
         }
         sendUrlToParent();
         window.addEventListener("load", sendUrlToParent);

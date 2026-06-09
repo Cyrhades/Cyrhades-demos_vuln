@@ -13,6 +13,7 @@ document.addEventListener('DOMContentLoaded', () => {
         '/xss_reflected_1': 'http://electroshop.local',
         '/xss_reflected_2': 'http://neonarcade.local',
         '/xss_stored_1': 'http://forum.cyberboard.local',
+        '/dom_clobbering_1': 'http://safenotes.local',
     };
 
     // Transforme une vraie URL (chemin) en fausse URL (domaine)
@@ -98,7 +99,7 @@ document.addEventListener('DOMContentLoaded', () => {
             const resp = await fetch('/waf/waf_api.php', { cache: 'no-store' });
             wafConfig = await resp.json();
             renderWafPanel();
-        } catch(e) {
+        } catch (e) {
             console.error("Erreur WAF API", e);
         }
     }
@@ -114,7 +115,7 @@ document.addEventListener('DOMContentLoaded', () => {
             wafConfig = await resp.json();
             renderWafPanel();
             updateWafIcon(wafConfig.enabled);
-        } catch(e) {
+        } catch (e) {
             console.error("Erreur WAF save", e);
         }
     }
@@ -226,7 +227,7 @@ document.addEventListener('DOMContentLoaded', () => {
             wafConfig = data;
             updateWafIcon(data.enabled);
         })
-        .catch(() => {});
+        .catch(() => { });
 
     // ============================================
     // Navigator Logic (URL bar, iframe sync)

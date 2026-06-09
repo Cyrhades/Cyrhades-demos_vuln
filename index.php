@@ -601,6 +601,10 @@ $initialUrl = $_GET['url'] ?? '/xss_reflected_1/';
             <img src="/xss_stored_1/assets/images/favicon.png" class="bookmark-icon" alt="icon">
             <span>CyberBoard</span>
         </a>
+        <a href="#" data-url="/dom_clobbering_1/" class="bookmark-item">
+            <img src="/dom_clobbering_1/assets/images/favicon.png" class="bookmark-icon" alt="icon">
+            <span>SafeNotes</span>
+        </a>
     </div>
     <?php endif; ?>
 
