@@ -6,6 +6,8 @@ services:
     container_name: demo_hack
     ports:
       - "${DEMOS_VULN_PORT:-666}:80"
+    labels:
+      - "ho.ctf.cyrhades=tool-container" 
     volumes:
       # Monte le code source en live pour le développement
       # (les modifs locales sont reflétées sans rebuild)
